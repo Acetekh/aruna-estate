@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aruna | Premium Real Estate</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nordic: '#F9F8F6',
+                        estate: '#1A1A1A',
+                        accent: '#C5A059',
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.878);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0);
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.9s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* FIX #1: Tab indicator */
+        .tab-btn {
+            color: #9ca3af;
+            padding-bottom: 10px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            border-bottom: 2px solid #1A1A1A;
+            color: #1A1A1A;
+        }
+
+        /* Property card hover */
+        .prop-card {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .prop-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .prop-card img {
+            transition: transform 0.6s ease;
+        }
+
+        .prop-card:hover img {
+            transform: scale(1.05);
+        }
+
+
+        #hamburger {
+            z-index: 10000;
+            position: relative;
+        }
+
+        #mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        #mobile-menu.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-link {
+            /* The "Aruna" Secret Sauce: Tiny font + Wide spacing */
+            font-size: 14px !important;
+            letter-spacing: 0.3em !important;
+            font-weight: 700 !important;
+            /* Bold, but not chunky */
+            text-transform: uppercase;
+
+            /* The soft look you had */
+            color: #000000;
+            opacity: 0.7;
+
+            margin-bottom: 2rem;
+            /* Keeps the spacing between links clean */
+            transition: all 0.3s ease;
+        }
+
+        /* Custom select */
+        select {
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body class="bg-nordic font-sans text-estate">
+
+    <!--  NAVBAR  -->
+    <nav class="fixed w-full z-50 transition-all duration-500 py-6 px-8 md:px-10" id="navbar">
+        <div class="flex justify-between items-center">
+            <div class="text-3xl font-serif font-bold tracking-tighter uppercase ">Aru<span
+                    class="text-accent">na.</span></div>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex space-x-10 text-[12px] uppercase tracking-[0.3em] font-black text-black">
+                <a href="#properties" class="hover:text-accent hover:opacity-100 transition">Properties</a>
+                <a href="#services" class="hover:text-accent hover:opacity-100 transition">Services</a>
+                <a href="#listings" class="hover:text-accent hover:opacity-100 transition">Listings</a>
+                <a href="#contact" class="hover:text-accent hover:opacity-100 transition">Contact</a>
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <button
+                    class="hidden md:block bg-accent text-black px-8 py-3 rounded-full text-[10px] uppercase tracking-widest  hover:bg-black hover:text-white transition duration-300">Login</button>
+
+                <button
+                    class="hidden md:block bg-estate text-white px-8 py-3 rounded-full text-[10px] uppercase tracking-widest hover:bg-accent hover:text-black transition duration-300">Sign
+                    Up</button>
+
+                <!-- FIX #5: Mobile Hamburger -->
+                <button id="hamburger" class="md:hidden flex flex-col space-y-1.5 p-2" aria-label="Menu">
+                    <span class="block w-6 h-0.5 bg-estate transition-all duration-300" id="bar1"></span>
+                    <span class="block w-6 h-0.5 bg-estate transition-all duration-300" id="bar2"></span>
+                    <span class="block w-4 h-0.5 bg-estate transition-all duration-300" id="bar3"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden">
+            <div class="flex flex-col items-center justify-center text-center ">
+                <a href="#properties" class="mobile-link">Properties</a>
+                <a href="#services" class="mobile-link">Services</a>
+                <a href="#listings" class="mobile-link">Listings</a>
+                <a href="#contact" class="mobile-link">Contact</a>
+
+                <div class="flex flex-col space-y-4 w-64 mt-12 pt-8 border-t border-stone-200 text-[14px]">
+                    <a href="#"
+                        class=" bg-accent  text-black text-center px-8 py-4 rounded-full uppercase tracking-widest  hover:bg-black hover:text-white transition duration-300">Login</a>
+                    <a href="#"
+                        class=" bg-black text-white text-center px-8 py-4 rounded-full  uppercase tracking-widest  hover:bg-acent transition hover:text-black duration-300">Sign
+                        Up</a>
+
+                    <!-- <a href="#" class="bg-black text-white px-8 py-4 rounded-full text-center text-[10px] font-bold uppercase tracking-widest hover:bg-accent">Login</a> -->
+                    <!-- <a href="#" class=" bg-accent border-black text-black px-8 py-4 rounded-full text-center text-[10px] font-bold uppercase tracking-widest hover:bg-black">Sign Up</a> -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!--  HERO  -->
+    <header class="pt-3 px-6 ">
+        <div class="max-w-7xl mx-auto relative">
+            <div class="h-[85vh] w-full overflow-hidden rounded-[2.5rem] relative shadow-2xl">
+                <!-- <img src="https://images.pexels.com/photos/35903941/pexels-photo-35903941.jpeg"
+                    class="w-full h-full object-cover" alt="Modern Architecture">
+                <div class="absolute inset-0 bg-black/25"></div> -->
+
+                <img src="https://images.pexels.com/photos/34973977/pexels-photo-34973977.jpeg"
+                    class="w-full h-full object-cover" alt="Modern Architecture">
+                <div class="absolute inset-0 bg-black/15"></div>
+
+                <div class="absolute inset-0 flex flex-col justify-center px-10 md:px-20 pb-20">
+                    <span class="text-white  uppercase tracking-[0.4em] text-[11px] mb-6 block">Premium Real
+                        Estate</span>
+                    <h1 class="text-white text-5xl md:text-8xl font-serif leading-[1.1] max-w-4xl mb-12">
+                        Build Your<br><em>Future.</em>
+                    </h1>
+                    <button
+                        class="group w-fit flex items-center bg-white text-estate pl-8 pr-2 py-2 rounded-full font-bold text-xs uppercase tracking-widest hover:shadow-2xl transition-all duration-500">
+                        Browse Properties
+                        <div
+                            class="ml-4 bg-stone-100 w-10 h-10 rounded-full flex items-center justify-center group-hover:bg-accent group-hover:text-white transition duration-300">
+                            <svg class="w-5 h-5 transform group-hover:translate-x-1 transition" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ── Search Card with FIX #1: Tabs ── -->
+            <div class="relative -mt-20 mx-auto max-w-5xl z-20 px-4">
+                <div class="glass rounded-[2.5rem] p-8 md:p-10 shadow-2xl">
+
+                    <!-- FIX #1: Buy / Rent / Sell Tabs -->
+                    <div class="flex space-x-8 mb-8  ">
+                        <button class="tab-btn active" data-tab="buy">Buy</button>
+                        <button class="tab-btn" data-tab="rent">Rent</button>
+                        <button class="tab-btn" data-tab="sell">Sell</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 items-end">
+                        <!-- Location -->
+                        <div>
+                            <label
+                                class="text-[9px] uppercase tracking-[0.2em] text-stone-500 mb-3 block font-black">Location</label>
+                            <div class="relative">
+                                <select
+                                    class="w-full bg-transparent border-b border-stone-200 py-2 focus:outline-none focus:border-accent text-base pr-6">
+                                    <option>Lekki, Lagos</option>
+                                    <option>Ikoyi, Lagos</option>
+                                    <option>Victoria Island, Lagos</option>
+                                    <option>Banana Island, Lagos</option>
+                                    <option>Ajah, Lagos</option>
+                                    <option>Abuja, FCT</option>
+                                </select>
+                                <svg class="w-4 h-4 text-stone-400 absolute right-0 top-3 pointer-events-none"
+                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- FIX #4: Property Type as real select -->
+                        <div>
+                            <label
+                                class="text-[9px] uppercase tracking-[0.2em] text-stone-500 mb-3 block font-black">Property
+                                Type</label>
+                            <div class="relative">
+                                <select
+                                    class="w-full bg-transparent border-b border-stone-200 py-2 focus:outline-none focus:border-accent text-base pr-6">
+                                    <option>Penthouse</option>
+                                    <option>Apartment</option>
+                                    <option>Duplex</option>
+                                    <option>Detached House</option>
+                                    <option>Terrace</option>
+                                    <option>Commercial</option>
+                                </select>
+                                <svg class="w-4 h-4 text-stone-400 absolute right-0 top-3 pointer-events-none"
+                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- FIX #4: Price Range as real select -->
+                        <div>
+                            <label
+                                class="text-[9px] uppercase tracking-[0.2em] text-stone-500 mb-3 block font-black">Price
+                                Range</label>
+                            <div class="relative">
+                                <select
+                                    class="w-full bg-transparent border-b border-stone-200 py-2 focus:outline-none focus:border-accent text-base pr-6">
+                                    <option>$100k – $300k</option>
+                                    <option>$300k – $500k</option>
+                                    <option selected>$500k – $1M</option>
+                                    <option>$1M – $3M</option>
+                                    <option>$3M+</option>
+                                </select>
+                                <svg class="w-4 h-4 text-stone-400 absolute right-0 top-3 pointer-events-none"
+                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <button
+                            class="bg-accent text-white h-14 rounded-2xl font-bold uppercase tracking-[0.2em] text-[10px] hover:bg-accent transition-all duration-500 flex items-center justify-center space-x-3 shadow-lg">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-width="3"
+                                    stroke-linecap="round" />
+                            </svg>
+                            <span>Search</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!--  STATS  -->
+    <section class="max-w-7xl mx-auto py-24 px-10 grid grid-cols-2 md:grid-cols-4 gap-8 items-stretch reveal">
+        <div class="flex flex-col justify-center text-center border-r border-stone-100 last:border-0">
+            <h3 class="text-5xl font-serif mb-2">10M+</h3>
+            <p class="text-[9px] uppercase tracking-[0.2em] text-stone-400 font-black">Happy Customers</p>
+        </div>
+        <div class="flex flex-col justify-center text-center border-r border-stone-100 last:border-0">
+            <h3 class="text-5xl font-serif mb-2">12k+</h3>
+            <p class="text-[9px] uppercase tracking-[0.2em] text-stone-400 font-black">Elegant Properties</p>
+        </div>
+        <div class="flex flex-col justify-center text-center border-r border-stone-100 last:border-0">
+            <h3 class="text-5xl font-serif mb-2">8+</h3>
+            <p class="text-[9px] uppercase tracking-[0.2em] text-stone-400 font-black">Years of Service</p>
+        </div>
+        <div
+            class="bg-accent text-black p-8 rounded-3xl flex flex-col justify-center items-center text-center shadow-2xl">
+            <h3 class="text-2xl font-serif italic">Aruna.</h3>
+            <p class="text-[8px] uppercase tracking-widest opacity-50 mt-1">Est. 2026</p>
+        </div>
+    </section>
+
+    <!--  FIX #2: FEATURED PROPERTIES  -->
+    <section id="properties" class="max-w-7xl mx-auto px-10 pb-24 reveal">
+        <div class="flex justify-between items-end mb-16">
+            <div>
+                <p class="text-[9px] uppercase tracking-[0.3em] text-stone-400 font-black mb-3">Hand-picked</p>
+                <h2 class="text-4xl md:text-5xl font-serif">Featured Properties</h2>
+            </div>
+            <a href="#listings"
+                class="hidden md:flex items-center text-[10px] uppercase tracking-widest font-bold hover:text-accent transition gap-2">
+                View All
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="prop-card bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer">
+                <div class="overflow-hidden h-64 relative">
+                    <img src="https://images.pexels.com/photos/13203194/pexels-photo-13203194.jpeg"
+                        class="w-full h-full object-cover" alt="Lekki Property">
+                    <span
+                        class="absolute top-4 left-4 bg-accent text-white text-[9px] uppercase tracking-widest font-black px-4 py-1.5 rounded-full">For
+                        Sale</span>
+                    <button
+                        class="absolute top-4 right-4 bg-white/80 backdrop-blur p-2 rounded-full hover:bg-white transition">
+                        <svg class="w-4 h-4 text-stone-400 hover:text-red-400 transition" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="font-serif text-xl mb-1">Villa</h3>
+                            <p class="text-[10px] text-stone-400 uppercase tracking-widest">Lekki Osapa London, Lagos</p>
+                        </div>
+                        <p class="font-serif text-lg text-accent">$80M</p>
+                    </div>
+                    <div
+                        class="flex items-center space-x-5 text-[10px] uppercase tracking-widest text-stone-400 font-bold border-t border-stone-100 pt-4 mt-4">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                            </svg>
+                            4 Beds
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            3 Baths
+                        </span>
+                        <span>320 m²</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 — larger featured -->
+            <div class="prop-card bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer md:col-span-1">
+                <div class="overflow-hidden h-64 relative">
+                    <img src="https://images.pexels.com/photos/8134845/pexels-photo-8134845.jpeg"
+                        class="w-full h-full object-cover" alt="Ikoyi Property">
+                    <span
+                        class="absolute top-4 left-4 bg-estate text-white text-[9px] uppercase tracking-widest font-black px-4 py-1.5 rounded-full">New</span>
+                    <button
+                        class="absolute top-4 right-4 bg-white/80 backdrop-blur p-2 rounded-full hover:bg-white transition">
+                        <svg class="w-4 h-4 text-stone-400 hover:text-red-400 transition" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="font-serif text-xl mb-1">Ikoyi Garden Villa</h3>
+                            <p class="text-[10px] text-stone-400 uppercase tracking-widest">Ikoyi, Lagos</p>
+                        </div>
+                        <p class="font-serif text-lg text-accent">$14M</p>
+                    </div>
+                    <div
+                        class="flex items-center space-x-5 text-[10px] uppercase tracking-widest text-stone-400 font-bold border-t border-stone-100 pt-4 mt-4">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                            </svg>
+                            5 Beds
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            4 Baths
+                        </span>
+                        <span>480 m²</span>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <!-- Card 3 -->
+            <div class="prop-card bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer">
+                <div class="overflow-hidden h-64 relative">
+                    <img src="https://images.pexels.com/photos/7031594/pexels-photo-7031594.jpeg"
+                        class="w-full h-full object-cover" alt="VI Property">
+                    <span
+                        class="absolute top-4 left-4 bg-accent text-white text-[9px] uppercase tracking-widest font-black px-4 py-1.5 rounded-full">For
+                        Rent</span>
+                    <button
+                        class="absolute top-4 right-4 bg-white/80 backdrop-blur p-2 rounded-full hover:bg-white transition">
+                        <svg class="w-4 h-4 text-stone-400 hover:text-red-400 transition" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="font-serif text-xl mb-1">luxurious modern villa</h3>
+                            <p class="text-[10px] text-stone-400 uppercase tracking-widest">Victoria Island, Lagos</p>
+                        </div>
+ <p class="font-serif text-lg text-accent">$100M</p>                    </div>
+                    <div
+                        class="flex items-center space-x-5 text-[10px] uppercase tracking-widest text-stone-400 font-bold border-t border-stone-100 pt-4 mt-4">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                            </svg>
+                            3 Beds
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            2 Baths
+                        </span>
+                        <span>210 m²</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- card 4 -->
+            <div class="prop-card bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer md:col-span-1">
+                <div class="overflow-hidden h-64 relative">
+                    <img src="https://images.pexels.com/photos/35361403/pexels-photo-35361403.jpeg"
+                        class="w-full h-full object-cover" alt="Ikoyi Property">
+                    <span
+                        class="absolute top-4 left-4 bg-estate text-white text-[9px] uppercase tracking-widest font-black px-4 py-1.5 rounded-full">New</span>
+                    <button
+                        class="absolute top-4 right-4 bg-white/80 backdrop-blur p-2 rounded-full hover:bg-white transition">
+                        <svg class="w-4 h-4 text-stone-400 hover:text-red-400 transition" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="font-serif text-xl mb-1">Modern Luxury Villa with Pool</h3>
+                            <p class="text-[10px] text-stone-400 uppercase tracking-widest">Lekki Pinnock, Lagos</p>
+                        </div>
+                        <p class="font-serif text-lg text-accent">$10M</p>
+                    </div>
+                    <div
+                        class="flex items-center space-x-5 text-[10px] uppercase tracking-widest text-stone-400 font-bold border-t border-stone-100 pt-4 mt-4">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                            </svg>
+                            5 Beds
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            4 Baths
+                        </span>
+                        <span>480 m²</span>
+                    </div>
+                </div>
+            </div>
+
+              <!-- Card 5 -->
+            <div class="prop-card bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer">
+                <div class="overflow-hidden h-64 relative">
+                    <img src="https://images.pexels.com/photos/7598377/pexels-photo-7598377.jpeg"
+                        class="w-full h-full object-cover" alt="VI Property">
+                    <span
+                        class="absolute top-4 left-4 bg-accent text-white text-[9px] uppercase tracking-widest font-black px-4 py-1.5 rounded-full">For
+                        Sale</span>
+                    <button
+                        class="absolute top-4 right-4 bg-white/80 backdrop-blur p-2 rounded-full hover:bg-white transition">
+                        <svg class="w-4 h-4 text-stone-400 hover:text-red-400 transition" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="font-serif text-xl mb-1">Modern House and Yard</h3>
+                            <p class="text-[10px] text-stone-400 uppercase tracking-widest">Nikon Town, Lagos</p>
+                        </div>
+                        <p class="font-serif text-lg text-accent">$90M<span class="text-xs text-stone-400">/mo</span></p>
+                    </div>
+                    <div
+                        class="flex items-center space-x-5 text-[10px] uppercase tracking-widest text-stone-400 font-bold border-t border-stone-100 pt-4 mt-4">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                            </svg>
+                            3 Beds
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            2 Baths
+                        </span>
+                        <span>210 m²</span>
+                    </div>
+                </div>
+
+            </div>
+
+              <!-- Card 6 -->
+            <div class="prop-card bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer">
+                <div class="overflow-hidden h-64 relative">
+                    <img src="https://images.pexels.com/photos/33747711/pexels-photo-33747711.png"
+                        class="w-full h-full object-cover" alt="VI Property">
+                    <span
+                        class="absolute top-4 left-4 bg-accent text-white text-[9px] uppercase tracking-widest font-black px-4 py-1.5 rounded-full">For
+                        Rent</span>
+                    <button
+                        class="absolute top-4 right-4 bg-white/80 backdrop-blur p-2 rounded-full hover:bg-white transition">
+                        <svg class="w-4 h-4 text-stone-400 hover:text-red-400 transition" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="font-serif text-xl mb-1">Modern Villa with Lush Garden and Forest View</h3>
+                            <p class="text-[10px] text-stone-400 uppercase tracking-widest">Lekki Osapa London, Lagos</p>
+                        </div>
+                        <p class="font-serif text-lg text-accent">$60M<span class="text-xs text-stone-400">/mo</span></p>
+                    </div>
+                    <div
+                        class="flex items-center space-x-5 text-[10px] uppercase tracking-widest text-stone-400 font-bold border-t border-stone-100 pt-4 mt-4">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                            </svg>
+                            3 Beds
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            2 Baths
+                        </span>
+                        <span>210 m²</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        </div>
+    </section>
+
+    
+    <!--   SERVICES  -->
+    <section id="services" class="bg-estate text-white py-28 px-10 reveal">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <p class="text-[9px] uppercase tracking-[0.3em] text-accent font-black mb-4">What We Offer</p>
+                    <h2 class="text-4xl md:text-5xl font-serif leading-tight mb-8">Every Step of<br><em>Your
+                            Journey</em></h2>
+                    <p class="text-stone-400 leading-relaxed max-w-md text-sm">From finding your dream property to
+                        closing the deal, Aruna's expert team is with you every step of the way. We make real estate
+                        simple.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="border border-stone-700 rounded-2xl p-6 hover:border-accent transition duration-300">
+                        <div class="text-accent mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-lg mb-2">Buy Property</h4>
+                        <p class="text-stone-400 text-xs leading-relaxed">Browse thousands of verified listings across
+                            Nigeria.</p>
+                    </div>
+
+                    <div class=" border-stone-700 rounded-2xl p-6 hover:border-accent transition duration-300">
+                        <div class="text-accent mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-lg mb-2">Rent Smart</h4>
+                        <p class="text-stone-400 text-xs leading-relaxed">Flexible rentals in prime locations with zero
+                            hassle.</p>
+                    </div>
+
+                    <div class=" border-stone-700 rounded-2xl p-6 hover:border-accent transition duration-300">
+                        <div class="text-accent mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-lg mb-2">Sell Fast</h4>
+                        <p class="text-stone-400 text-xs leading-relaxed">List your property and reach thousands of
+                            buyers instantly.</p>
+                    </div>
+                    <div class=" border-stone-700 rounded-2xl p-6 hover:border-accent transition duration-300">
+                        <div class="text-accent mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-lg mb-2">Expert Agents</h4>
+                        <p class="text-stone-400 text-xs leading-relaxed">Connect with vetted, local property
+                            specialists.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--  FIX #2: ALL LISTINGS  -->
+    <section id="listings" class="max-w-7xl mx-auto py-28 px-10 reveal">
+        <div class="flex justify-between items-end mb-16">
+            <div>
+                <p class="text-[9px] uppercase tracking-[0.3em] text-stone-400 font-black mb-3">Browse</p>
+                <h2 class="text-4xl md:text-5xl font-serif">All Listings</h2>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Listing items -->
+            <div class="prop-card bg-white rounded-2xl overflow-hidden shadow-sm cursor-pointer">
+                <div class="overflow-hidden h-44 relative"><img
+                        src="https://i.pinimg.com/1200x/3e/5b/19/3e5b198b9896df729b14ec89180b788b.jpg"
+                        class="w-full h-full object-cover" alt="Property"></div>
+                <div class="p-4">
+                    <h4 class="font-serif text-base mb-0.5">Palm Court Terrace</h4>
+                    <p class="text-[9px] text-stone-400 uppercase tracking-widest mb-2">Ajah, Lagos</p>
+                    <p class="font-serif text-accent">$290k</p>
+                </div>
+            </div>
+            <div class="prop-card bg-white rounded-2xl overflow-hidden shadow-sm cursor-pointer">
+                <div class="overflow-hidden h-44 relative"><img
+                        src="https://i.pinimg.com/1200x/1d/35/58/1d3558fd808c925de76570966684a7c9.jpg"
+                        class="w-full h-full object-cover" alt="Property"></div>
+                <div class="p-4">
+                    <h4 class="font-serif text-base mb-0.5">Banana Island Manor</h4>
+                    <p class="text-[9px] text-stone-400 uppercase tracking-widest mb-2">Banana Island, Lagos</p>
+                    <p class="font-serif text-accent">$2.8M</p>
+                </div>
+            </div>
+            <div class="prop-card bg-white rounded-2xl overflow-hidden shadow-sm cursor-pointer">
+                <div class="overflow-hidden h-44 relative"><img
+                        src="https://i.pinimg.com/736x/41/24/bb/4124bb415132a2ba5a19133ceb578a32.jpg"
+                        class="w-full h-full object-cover" alt="Property"></div>
+                <div class="p-4">
+                    <h4 class="font-serif text-base mb-0.5">Abuja Hills Retreat</h4>
+                    <p class="text-[9px] text-stone-400 uppercase tracking-widest mb-2">Maitama, Abuja</p>
+                    <p class="font-serif text-accent">$650k</p>
+                </div>
+            </div>
+            <div class="prop-card bg-white rounded-2xl overflow-hidden shadow-sm cursor-pointer">
+                <div class="overflow-hidden h-44 relative"><img
+                        src="https://images.pexels.com/photos/36611304/pexels-photo-36611304.jpeg"
+                        class="w-full h-full object-cover" alt="Property"></div>
+                <div class="p-4">
+                    <h4 class="font-serif text-base mb-0.5">Lekki Waterfront Apt</h4>
+                    <p class="text-[9px] text-stone-400 uppercase tracking-widest mb-2">Lekki Phase 2, Lagos</p>
+                    <p class="font-serif text-accent">$3.5k<span class="text-xs text-stone-400">/mo</span></p>
+                </div>
+            </div>
+            <div class="prop-card bg-white rounded-2xl overflow-hidden shadow-sm cursor-pointer">
+                <div class="overflow-hidden h-44 relative"><img
+                        src="https://i.pinimg.com/1200x/74/d9/24/74d924da8bf51174756429d3681b91dd.jpg"
+                        class="w-full h-full object-cover" alt="Property"></div>
+                <div class="p-4">
+                    <h4 class="font-serif text-base mb-0.5">Lekki Waterfront Apt</h4>
+                    <p class="text-[9px] text-stone-400 uppercase tracking-widest mb-2">Lekki Phase 2, Lagos</p>
+                    <p class="font-serif text-accent">$3.5k<span class="text-xs text-stone-400">/mo</span></p>
+                </div>
+            </div>
+            <div class="prop-card bg-white rounded-2xl overflow-hidden shadow-sm cursor-pointer">
+                <div class="overflow-hidden h-44 relative"><img
+                        src="https://i.pinimg.com/1200x/1b/be/5f/1bbe5f08015377e0cbf6d3710fabd488.jpg"
+                        class="w-full h-full object-cover" alt="Property"></div>
+                <div class="p-4">
+                    <h4 class="font-serif text-base mb-0.5">Lekki Waterfront Apt</h4>
+                    <p class="text-[9px] text-stone-400 uppercase tracking-widest mb-2">Lekki Phase 2, Lagos</p>
+                    <p class="font-serif text-accent">$3.5k<span class="text-xs text-stone-400">/mo</span></p>
+                </div>
+            </div>
+            <div class="prop-card bg-white rounded-2xl overflow-hidden shadow-sm cursor-pointer">
+                <div class="overflow-hidden h-44 relative"><img
+                        src="https://images.pexels.com/photos/1115804/pexels-photo-1115804.jpeg"
+                        class="w-full h-full object-cover" alt="Property"></div>
+                <div class="p-4">
+                    <h4 class="font-serif text-base mb-0.5">Lekki Waterfront Apt</h4>
+                    <p class="text-[9px] text-stone-400 uppercase tracking-widest mb-2">Lekki Phase 2, Lagos</p>
+                    <p class="font-serif text-accent">$3.5k<span class="text-xs text-stone-400">/mo</span></p>
+                </div>
+            </div>
+            <div class="prop-card bg-white rounded-2xl overflow-hidden shadow-sm cursor-pointer">
+                <div class="overflow-hidden h-44 relative"><img
+                        src="https://images.pexels.com/photos/34360412/pexels-photo-34360412.jpeg"
+                        class="w-full h-full object-cover" alt="Property"></div>
+                <div class="p-4">
+                    <h4 class="font-serif text-base mb-0.5">Modern Lekki Waterfront Apt</h4>
+                    <p class="text-[9px] text-stone-400 uppercase tracking-widest mb-2">Lekki Phase 2, Lagos</p>
+                    <p class="font-serif text-accent">$3.5k<span class="text-xs text-stone-400">/mo</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--  FIX #2: CONTACT  -->
+    <section id="contact" class="max-w-7xl mx-auto px-10 pb-28 reveal">
+        <div class="bg-estate rounded-[2.5rem] p-12 md:p-20 text-white text-center">
+            <p class="text-[9px] uppercase tracking-[0.4em] text-accent font-black mb-4">Get In Touch</p>
+            <h2 class="text-4xl md:text-6xl font-serif mb-6">Find Your Dream<br><em>Property Today.</em></h2>
+            <p class="text-stone-400 max-w-lg mx-auto mb-10 text-sm">Our agents are available 24/7 to guide you through
+                finding and securing your next property investment.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <input type="email" placeholder="Your email address"
+                    class="bg-white/10 border border-white/20 text-white placeholder-stone-500 rounded-full px-8 py-4 text-sm focus:outline-none focus:border-accent w-full sm:w-72">
+                <button
+                    class="bg-accent hover:bg-white hover:text-estate text-white rounded-full px-10 py-4 text-[10px] uppercase tracking-widest font-bold transition duration-300">Get
+                    Started</button>
+            </div>
+        </div>
+    </section>
+
+    <!--  FOOTER  -->
+    <footer class="border-t border-stone-100 py-10 px-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-xl font-serif font-bold">Aru<span class="text-accent">na.</span></div>
+            <p class="text-[9px] text-stone-400 uppercase tracking-widest">&copy; 2025 Aruna Real Estate. All rights
+                reserved.</p>
+            <div class="flex space-x-6 text-[9px] uppercase tracking-widest text-stone-400">
+                <a href="#" class="hover:text-estate transition">Privacy</a>
+                <a href="#" class="hover:text-estate transition">Terms</a>
+                <a href="#contact" class="hover:text-estate transition">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!--  : INLINE JAVASCRIPT  -->
+    <script>
+        // 1. Reveal on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 2. Navbar transformation on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-white/95', 'backdrop-blur-xl', 'shadow-sm', 'py-4');
+                nav.classList.remove('py-6');
+            } else {
+                nav.classList.remove('bg-white/95', 'backdrop-blur-xl', 'shadow-sm', 'py-4');
+                nav.classList.add('py-6');
+            }
+        });
+
+        // 3.  Buy / Rent / Sell tab logic (now works because tabs exist in HTML)
+        const tabs = document.querySelectorAll('.tab-btn');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+
+        // 4. Mobile hamburger toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            // Animate to X
+            if (mobileMenu.classList.contains('open')) {
+                bar1.style.transform = 'rotate(45deg) translate(4px, 4px)';
+                bar2.style.opacity = '0';
+                bar3.style.transform = 'rotate(-45deg) translate(4px, -4px)';
+                bar3.style.width = '24px';
+            } else {
+                bar1.style.transform = '';
+                bar2.style.opacity = '1';
+                bar3.style.transform = '';
+                bar3.style.width = '';
+            }
+
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                bar1.style.transform = '';
+                bar2.style.opacity = '1';
+                bar3.style.transform = '';
+                bar3.style.width = '';
+            });
+        });
+    </script>
+
+</body>
+
+</html>
