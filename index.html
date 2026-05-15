@@ -26,7 +26,9 @@
                         'serif': ['"Playfair Display"', 'serif'],
                         'sans': ['Roboto', 'sans-serif'],
                     }
+                    
                 }
+                
             }
         }
     </script>
@@ -135,7 +137,6 @@
             opacity: 0.7;
 
             margin-bottom: 2rem;
-            /* Keeps the spacing between links clean */
             transition: all 0.3s ease;
         }
 
@@ -146,6 +147,7 @@
             cursor: pointer;
         }
     </style>
+
 </head>
 
 <body class="bg-nordic font-sans text-estate">
@@ -156,6 +158,7 @@
             <div class="text-3xl font-serif font-bold tracking-tighter uppercase ">Aru<span
                     class="text-accent">na.</span></div>
 
+
             <!-- Desktop Links -->
             <div class="hidden md:flex space-x-10 text-[12px] uppercase tracking-[0.3em] font-black text-black">
                 <a href="#properties" class="hover:text-accent hover:opacity-100 transition">Properties</a>
@@ -163,6 +166,7 @@
                 <a href="#listings" class="hover:text-accent hover:opacity-100 transition">Listings</a>
                 <a href="#contact" class="hover:text-accent hover:opacity-100 transition">Contact</a>
             </div>
+
 
             <div class="flex items-center space-x-6">
                 <button
@@ -172,7 +176,7 @@
                     class="hidden md:block bg-estate text-white px-8 py-3 rounded-full text-[10px] uppercase tracking-widest hover:bg-accent hover:text-black transition duration-300">Sign
                     Up</button>
 
-                <!-- FIX #5: Mobile Hamburger -->
+                <!--  Mobile Hamburger -->
                 <button id="hamburger" class="md:hidden flex flex-col space-y-1.5 p-2" aria-label="Menu">
                     <span class="block w-6 h-0.5 bg-estate transition-all duration-300" id="bar1"></span>
                     <span class="block w-6 h-0.5 bg-estate transition-all duration-300" id="bar2"></span>
@@ -180,6 +184,7 @@
                 </button>
             </div>
         </div>
+
 
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="md:hidden">
@@ -207,10 +212,6 @@
     <header class="pt-3 px-6 ">
         <div class="max-w-7xl mx-auto relative">
             <div class="h-[85vh] w-full overflow-hidden rounded-[2.5rem] relative shadow-2xl">
-                <!-- <img src="https://images.pexels.com/photos/35903941/pexels-photo-35903941.jpeg"
-                    class="w-full h-full object-cover" alt="Modern Architecture">
-                <div class="absolute inset-0 bg-black/25"></div> -->
-
                 <img src="https://images.pexels.com/photos/34973977/pexels-photo-34973977.jpeg"
                     class="w-full h-full object-cover" alt="Modern Architecture">
                 <div class="absolute inset-0 bg-black/15"></div>
@@ -236,96 +237,63 @@
                 </div>
             </div>
 
-            
-            <!-- ── Search Card with FIX #1: Tabs ── -->
-            <div class="relative -mt-20 mx-auto max-w-5xl z-20 px-4">
-                <div class="glass rounded-[2.5rem] p-8 md:p-10 shadow-2xl">
 
-                    <!-- FIX #1: Buy / Rent / Sell Tabs -->
-                    <div class="flex space-x-8 mb-8  ">
-                        <button class="tab-btn active" data-tab="buy">Buy</button>
-                        <button class="tab-btn" data-tab="rent">Rent</button>
-                        <button class="tab-btn" data-tab="sell">Sell</button>
-                    </div>
+            <!-- ── Search Card with Tabs ── -->
+          <div class="relative -mt-20 mx-auto max-w-5xl z-20 px-4">
+    <div class="glass rounded-[2.5rem] p-8 md:p-10 shadow-2xl">
 
-                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 items-end">
-                        <!-- Location -->
-                        <div>
-                            <label
-                                class="text-[9px] uppercase tracking-[0.2em] text-stone-500 mb-3 block font-black">Location</label>
-                            <div class="relative">
-                                <select
-                                    class="w-full bg-transparent border-b border-stone-200 py-2 focus:outline-none focus:border-accent text-base pr-6">
-                                    <option>Lekki, Lagos</option>
-                                    <option>Ikoyi, Lagos</option>
-                                    <option>Victoria Island, Lagos</option>
-                                    <option>Banana Island, Lagos</option>
-                                    <option>Ajah, Lagos</option>
-                                    <option>Abuja, FCT</option>
-                                </select>
-                                <svg class="w-4 h-4 text-stone-400 absolute right-0 top-3 pointer-events-none"
-                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" />
-                                </svg>
-                            </div>
-                        </div>
+        <div class="flex space-x-8 mb-8">
+            <button class="tab-btn active" data-tab="buy">Buy</button>
+            <button class="tab-btn" data-tab="rent">Rent</button>
+            <button class="tab-btn" data-tab="sell">Sell</button>
+        </div>
 
-                        <!-- FIX #4: Property Type as real select -->
-                        <div>
-                            <label
-                                class="text-[9px] uppercase tracking-[0.2em] text-stone-500 mb-3 block font-black">Property
-                                Type</label>
-                            <div class="relative">
-                                <select
-                                    class="w-full bg-transparent border-b border-stone-200 py-2 focus:outline-none focus:border-accent text-base pr-6">
-                                    <option>Penthouse</option>
-                                    <option>Apartment</option>
-                                    <option>Duplex</option>
-                                    <option>Detached House</option>
-                                    <option>Terrace</option>
-                                    <option>Commercial</option>
-                                </select>
-                                <svg class="w-4 h-4 text-stone-400 absolute right-0 top-3 pointer-events-none"
-                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" />
-                                </svg>
-                            </div>
-                        </div>
-
-                        <!-- FIX #4: Price Range as real select -->
-                        <div>
-                            <label
-                                class="text-[9px] uppercase tracking-[0.2em] text-stone-500 mb-3 block font-black">Price
-                                Range</label>
-                            <div class="relative">
-                                <select
-                                    class="w-full bg-transparent border-b border-stone-200 py-2 focus:outline-none focus:border-accent text-base pr-6">
-                                    <option>$100k – $300k</option>
-                                    <option>$300k – $500k</option>
-                                    <option selected>$500k – $1M</option>
-                                    <option>$1M – $3M</option>
-                                    <option>$3M+</option>
-                                </select>
-                                <svg class="w-4 h-4 text-stone-400 absolute right-0 top-3 pointer-events-none"
-                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" />
-                                </svg>
-                            </div>
-                        </div>
-
-                        <button
-                            class="bg-accent text-white h-14 rounded-2xl font-bold uppercase tracking-[0.2em] text-[10px] hover:bg-accent transition-all duration-500 flex items-center justify-center space-x-3 shadow-lg">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-width="3"
-                                    stroke-linecap="round" />
-                            </svg>
-                            <span>Search</span>
-                        </button>
-                    </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 items-end">
+            <div>
+                <label class="text-[9px] uppercase tracking-[0.2em] text-stone-500 mb-3 block font-black">Location</label>
+                <div class="relative">
+                    <select class="w-full bg-transparent border-b border-stone-200 py-2 focus:outline-none focus:border-accent text-base pr-6">
+                        <option>Lekki, Lagos</option>
+                        <option>Ikoyi, Lagos</option>
+                        <option>Victoria Island, Lagos</option>
+                        <option>Banana Island, Lagos</option>
+                    </select>
+                    <svg class="w-4 h-4 text-stone-400 absolute right-0 top-3 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" /></svg>
                 </div>
             </div>
+
+            <div>
+                <label class="text-[9px] uppercase tracking-[0.2em] text-stone-500 mb-3 block font-black">Property Type</label>
+                <div class="relative">
+                    <select id="typeSelect" class="w-full bg-transparent border-b border-stone-200 py-2 focus:outline-none focus:border-accent text-base pr-6">
+                        <option>Penthouse</option>
+                        <option>Apartment</option>
+                        <option>Duplex</option>
+                    </select>
+                    <svg class="w-4 h-4 text-stone-400 absolute right-0 top-3 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" /></svg>
+                </div>
+            </div>
+
+            <div>
+                <label class="text-[9px] uppercase tracking-[0.2em] text-stone-500 mb-3 block font-black">Price Range</label>
+                <div class="relative">
+                    <select id="priceSelect" class="w-full bg-transparent border-b border-stone-200 py-2 focus:outline-none focus:border-accent text-base pr-6">
+                        <option>$500k – $1M</option>
+                    </select>
+                    <svg class="w-4 h-4 text-stone-400 absolute right-0 top-3 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" /></svg>
+                </div>
+            </div>
+
+            <button class="bg-accent text-white h-14 rounded-2xl font-bold uppercase tracking-[0.2em] text-[10px] hover:scale-105 transition-all duration-500 flex items-center justify-center space-x-3 shadow-lg">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-width="3" stroke-linecap="round" /></svg>
+                <span>Search</span>
+            </button>
+        </div>
+    </div>
+</div>
         </div>
     </header>
+
 
     <!--  STATS  -->
     <section class="max-w-7xl mx-auto py-24 px-10 grid grid-cols-2 md:grid-cols-4 gap-8 items-stretch reveal">
@@ -347,8 +315,141 @@
             <p class="text-[8px] uppercase tracking-widest opacity-50 mt-1">Est. 2026</p>
         </div>
     </section>
+<!-- 
+<section class="bg-white pb-20 px-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="relative rounded-[40px] overflow-hidden shadow-2xl group h-[650px] bg-black">
+            
+            <video 
+                autoplay 
+                muted 
+                loop 
+                playsinline 
+                class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-1000">
+                <source src="./video/herovideo.mp4" type="video/mp4">
+                real estate video
+            </video>
 
-    <!--  FIX #2: FEATURED PROPERTIES  -->
+            <div class="absolute inset-0 z-20 bg-gradient-to-b from-black/20 via-transparent to-black/60 flex items-center justify-center">
+                <div class="text-center px-4">
+                    <span class="text-[#c5a367] tracking-[0.4em] uppercase text-xs mb-4 block font-bold animate-pulse">Live the Future</span>
+                    <h2 class="text-white text-4xl md:text-6xl font-serif mb-8 drop-shadow-lg">
+                        The Aruna <span class="italic text-gray-200">Experience</span>
+                    </h2>
+                    <button class="bg-[#c5a367] text-white px-10 py-4 rounded-full hover:bg-white hover:text-black transition-all uppercase tracking-widest text-sm font-bold shadow-2xl border border-white/10">
+                        Explore Every Detail
+                    </button>
+                </div>
+            </div>
+
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-30">
+                <div class="w-[1px] h-12 bg-gradient-to-b from-[#c5a367] to-transparent"></div>
+            </div>
+        </div>
+    </div>
+</section> -->
+
+ <!-- video gallery  -->
+
+<section class="bg-white py-20 px-6 md:px-20 reveal">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row gap-12 items-center">
+            
+            <div class="lg:w-1/2 relative group cursor-pointer">
+                <div class="rounded-[2rem] overflow-hidden shadow-2xl relative h-[450px] bg-black">
+                    <video 
+                        id="estateVideo"
+                        autoplay 
+                        muted 
+                        loop 
+                        playsinline 
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                        <source src="./video/herovideo.mp4" type="video/mp4">
+                    </video>
+
+                   <button onclick="toggleEstateVideo()" class="absolute inset-0 z-30 flex items-center justify-center group focus:outline-none">
+    <div id="videoBtnContainer" class="w-14 h-14 bg-white/10 backdrop-blur-l rounded-full flex items-center justify-center border border-white/40 shadow-lg transition-all duration-500 group-hover:scale-110 group-hover:bg-white/20 group-hover:border-white/60">
+        
+        <div id="playIcon" class="hidden w-0 h-0 border-t-[8px] border-t-transparent border-l-[14px] border-l-white border-b-[8px] border-b-transparent ml-1 drop-shadow-md"></div>
+        
+        <div id="pauseIcon" class="flex gap-1.5 drop-shadow-md">
+            <div class="w-1.5 h-5 bg-white rounded-full"></div>
+            <div class="w-1.5 h-5 bg-white rounded-full"></div>
+        </div>
+    </div>
+</button>
+                </div>
+                
+                <div class="flex items-center gap-3 mt-8">
+                    <div class="w-8 h-[1px] bg-[#c5a367]"></div>
+                    <p class="font-medium text-gray-400 uppercase tracking-[0.2em] text-[10px]">Cinematic Estate Tour</p>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 space-y-8">
+                <h2 class="text-4xl md:text-5xl font-serif text-[#1a1a1a]">Unrivaled <span class="text-[#c5a367]">Amenities</span></h2>
+                <p class="text-gray-600 leading-relaxed text-lg">Experience a lifestyle curated for the elite, where every corner of Aruna Estate reflects architectural excellence and modern comfort.</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                     <div class="p-6 border border-gray-100 rounded-2xl hover:border-[#c5a367] transition-all duration-300 group">
+                        <div class="text-[#c5a367] mb-3 group-hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"/><path d="M22 2s-4 4-4 8c0 2 1 3.5 3 4s3 2 3 6"/><path d="M18 12c-2.5 2.5-6 3.5-10 2"/><path d="M15 9c-1.5 1.5-3.5 2-5 2"/></svg>
+                        </div>
+                        <h4 class="font-bold text-lg">Smart Living</h4>
+                        <p class="text-sm text-gray-500">Fully integrated home automation.</p>
+                    </div>
+                    <div class="p-6 border border-gray-100 rounded-2xl hover:border-[#c5a367] transition-all duration-300 group">
+                        <div class="text-[#c5a367] mb-3 group-hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 16.9A5 5 0 0 0 18 7h-1.26a8 8 0 1 0-11.62 9"/><polyline points="13 11 9 17 15 17 11 23"/></svg>
+                        </div>
+                        <h4 class="font-bold text-lg">Eco-Solar</h4>
+                        <p class="text-sm text-gray-500">Sustainable energy solutions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- interior gallery  -->
+<section class="bg-[#0a0a0a] py-24 px-6 overflow-hidden mb-20 reveal">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-[#c5a367] text-sm uppercase tracking-[0.4em] mb-4">Interior Excellence</h2>
+            <h3 class="text-4xl md:text-5xl text-white font-serif">Signature <span class="italic">Interiors</span></h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="group relative rounded-3xl overflow-hidden h-[400px] border border-white/10">
+                <img src="https://images.pexels.com/photos/30587967/pexels-photo-30587967.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-70">
+                <div class="absolute inset-0 p-8 flex flex-col justify-end bg-gradient-to-t from-black/20 to-transparent">
+                    <h4 class="text-white text-2xl font-serif">Master Suites</h4>
+                    <p class="text-gray-400 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Spacious layouts with panoramic views of Lekki.</p>
+                </div>
+            </div>
+
+            <div class="group relative rounded-3xl overflow-hidden h-[400px] border border-[#c5a367]/30">
+                <img src="https://images.pexels.com/photos/6489123/pexels-photo-6489123.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-70">
+                <div class="absolute inset-0 p-8 flex flex-col justify-end bg-gradient-to-t from-black/40 to-transparent">
+                    <h4 class="text-[#c5a367] text-2xl font-serif">Stylish Kitchens</h4>
+                    <p class="text-gray-400 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Italian marble finishes and smart appliances.</p>
+                </div>
+            </div>
+
+            <div class="group relative rounded-3xl overflow-hidden h-[400px] border border-white/10">
+                <img src="https://images.pexels.com/photos/34569483/pexels-photo-34569483.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-70">
+                <div class="absolute inset-0 p-8 flex flex-col justify-end bg-gradient-to-t from-black/10 to-transparent">
+                    <h4 class="text-white text-2xl font-serif">Private Lounges</h4>
+                    <p class="text-gray-400 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Designed for intimate gatherings and relaxation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!--  FEATURED PROPERTIES  -->
     <section id="properties" class="max-w-7xl mx-auto px-10 pb-24 reveal">
         <div class="flex justify-between items-end mb-16">
             <div>
@@ -364,6 +465,8 @@
                 </svg>
             </a>
         </div>
+
+
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <!-- Card 1 -->
@@ -411,6 +514,8 @@
                     </div>
                 </div>
             </div>
+
+
 
             <!-- Card 2 — larger featured -->
             <div class="prop-card bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer md:col-span-1">
@@ -506,6 +611,7 @@
 
             </div>
 
+
             <!-- card 4 -->
             <div class="prop-card bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer md:col-span-1">
                 <div class="overflow-hidden h-64 relative">
@@ -550,6 +656,7 @@
                     </div>
                 </div>
             </div>
+
 
               <!-- Card 5 -->
             <div class="prop-card bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer">
@@ -597,6 +704,7 @@
                 </div>
 
             </div>
+
 
               <!-- Card 6 -->
             <div class="prop-card bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer">
@@ -649,13 +757,11 @@
         </div>
 
 
-
-
-
         </div>
     </section>
 
     
+
     <!--   SERVICES  -->
     <section id="services" class="bg-estate text-white py-28 px-10 reveal">
         <div class="max-w-7xl mx-auto">
@@ -720,7 +826,9 @@
         </div>
     </section>
 
-    <!--  FIX #2: ALL LISTINGS  -->
+
+
+    <!--  ALL LISTINGS  -->
     <section id="listings" class="max-w-7xl mx-auto py-28 px-10 reveal">
         <div class="flex justify-between items-end mb-16">
             <div>
@@ -729,6 +837,7 @@
             </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
             <!-- Listing items -->
             <div class="prop-card bg-white rounded-2xl overflow-hidden shadow-sm cursor-pointer">
                 <div class="overflow-hidden h-44 relative"><img
@@ -813,7 +922,133 @@
         </div>
     </section>
 
-    <!--  FIX #2: CONTACT  -->
+
+   
+<section class="bg-[#F9F8F6] py-24 px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+        
+        <div class="flex flex-col items-center mb-20">
+            <p class="text-[10px] tracking-[0.3em] uppercase text-gray-400 font-bold mb-8">Trusted by Executives From</p>
+            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-40 grayscale hover:grayscale-0 transition-all duration-700">
+                <span class="text-2xl font-serif font-bold text-estate">Chevron</span>
+                <span class="text-2xl font-sans font-black text-estate">GTBank</span>
+                <span class="text-2xl font-serif italic text-estate">Shell</span>
+                <span class="text-2xl font-sans font-bold text-estate">Total</span>
+                <span class="text-2xl font-serif font-bold text-estate">Google</span>
+            </div>
+        </div>
+
+        <div class="text-center mb-12">
+            <h2 class="text-4xl md:text-6xl font-serif text-estate leading-tight">
+                The Aruna <span class="text-accent italic">Legacy</span>
+            </h2>
+            <p class="text-gray-500 mt-4 max-w-2xl mx-auto font-sans">Join over 200+ visionaries who have secured their future within our exclusive estates.</p>
+        </div>
+
+        <div class="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
+            
+            <div class="break-inside-avoid bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_20px_40px_rgba(197,160,89,0.12)] hover:border-accent/30 group">
+                <div class="flex text-accent gap-1 mb-6 group-hover:scale-105 transition-transform duration-500">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                </div>
+                <p class="text-gray-700 leading-relaxed text-lg mb-10">"The seamless integration of smart home tech and sustainable energy in my Lekki residence is unparalleled. Aruna delivers a futuristic lifestyle today."</p>
+                <div class="flex items-center gap-4 border-t border-gray-50 pt-8">
+                    <img src="https://images.pexels.com/photos/37215400/pexels-photo-37215400.jpeg" class="w-12 h-12 rounded-full transition-all duration-500">
+                    <div>
+                        <h4 class="font-bold text-estate text-sm tracking-widest uppercase">Segun Arinze</h4>
+                        <p class="text-accent text-[10px] uppercase font-bold tracking-tighter">Energy Consultant</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="break-inside-avoid bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_20px_40px_rgba(197,160,89,0.12)] hover:border-accent/30 group">
+                <p class="text-gray-700 leading-relaxed text-base mb-8">"Transparency and integrity. From the first site visit to the final handover of my penthouse, the process was 20-star quality i recommend their services to anyone looking for a seamless real estate experience they are wonderful, Aruna all the way!!!😀."</p>
+                <div class="flex items-center gap-4 border-t border-gray-50 pt-8">
+                    <img src="https://images.pexels.com/photos/29637416/pexels-photo-29637416.jpeg" class="w-12 h-12 rounded-full  group-hover:grayscale-0 transition-all duration-500">
+                    <div>
+                        <h4 class="font-bold text-estate text-sm tracking-widest uppercase">Chioma Uzoh</h4>
+                        <p class="text-accent text-[10px] uppercase font-bold tracking-tighter">Fintech Founder</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="break-inside-avoid bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_20px_40px_rgba(197,160,89,0.12)] hover:border-accent/30 group">
+                <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center text-accent mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 2.5-1 4-1 4zm11 0c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 2.5-1 4-1 4z"/></svg>
+                </div>
+                <p class="text-gray-700 leading-relaxed text-lg mb-10 font-medium">"The Signature Interiors are not just rooms; they are experiences. Every obsidian tile and gold fixture tells a story of success."</p>
+                <div class="flex items-center gap-4 border-t border-gray-50 pt-8">
+                    <img src="https://images.pexels.com/photos/3021563/pexels-photo-3021563.jpeg" class="w-12 h-12 rounded-full  group-hover:grayscale-0 transition-all duration-500">
+                    <div>
+                        <h4 class="font-bold text-estate text-sm tracking-widest uppercase">Adebayo Peters</h4>
+                        <p class="text-accent text-[10px] uppercase font-bold tracking-tighter">Investment Banker</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="break-inside-avoid bg-accent p-8 rounded-[2rem] shadow-lg transition-all duration-500 hover:-translate-y-3 group text-white">
+    <p class="text-1xl font-serif leading-tight mb-4">"Aruna is the standard. Simple as that."</p>
+    <div class="flex items-center gap-2">
+        <div class="w-4 h-[1px] bg-white/50"></div>
+        <p class="font-bold text-[10px]  uppercase tracking-widest text-white">Dr. Emeka J.</p>
+    </div>
+</div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="bg-estate py-24 px-6 mb-20 reveal">
+    <div class="max-w-4xl mx-auto bg-white/5 backdrop-blur-lg border border-white/10 p-8 md:p-12 rounded-[3rem]">
+        <div class="text-center mb-12">
+            <h2 class="text-2xl md:text-5xl font-serif text-white mb-4">Investment <span class="text-accent italic-none font-bold">Forecast</span></h2>
+            <p class="text-gray-400 font-sans uppercase tracking-[0.2em] text-[10px]">Project your legacy's growth</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+         <div class="space-y-10 flex flex-col justify-center h-full">
+    <div>
+        <div class="flex justify-between mb-4">
+            <label class="text-white text-sm tracking-widest uppercase">Property Value (₦)</label>
+            <span id="propValueDisplay" class="text-accent font-bold">150M</span>
+        </div>
+        <input type="range" id="propValue" min="50" max="1000" step="10" value="150" class="w-full h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-accent">
+    </div>
+
+    <div>
+        <div class="flex justify-between mb-4">
+            <label class="text-white text-sm tracking-widest uppercase">Hold Period (Years)</label>
+            <span id="yearsDisplay" class="text-accent font-bold">5</span>
+        </div>
+        <input type="range" id="years" min="1" max="20" step="1" value="5" class="w-full h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-accent">
+    </div>
+</div>
+
+            <div class="bg-white/5 rounded-3xl p-8 border border-white/5 flex flex-col justify-center items-center text-center">
+                <p class="text-gray-400 text-xs uppercase tracking-widest mb-2">Estimated Future Value</p>
+                <h3 id="futureValue" class="text-4xl md:text-6xl font-serif text-white mb-6">₦241.5M</h3>
+                <div class="w-full h-[1px] bg-white/10 mb-6"></div>
+                <div class="grid grid-cols-2 w-full gap-4">
+                    <div>
+                        <p class="text-accent text-[10px] uppercase font-bold tracking-tighter">ROI Percentage</p>
+                        <p id="roiPct" class="text-white font-bold text-xl">+61%</p>
+                    </div>
+                    <div>
+                        <p class="text-accent text-[10px] uppercase font-bold tracking-tighter">Annual Appreciation</p>
+                        <p class="text-white font-bold text-xl">10%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- CONTACT  -->
     <section id="contact" class="max-w-7xl mx-auto px-10 pb-28 reveal">
         <div class="bg-estate rounded-[2.5rem] p-12 md:p-20 text-white text-center">
             <p class="text-[9px] uppercase tracking-[0.4em] text-accent font-black mb-4">Get In Touch</p>
@@ -830,11 +1065,12 @@
         </div>
     </section>
 
+
     <!--  FOOTER  -->
     <footer class="border-t border-stone-100 py-10 px-10">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="text-xl font-serif font-bold">Aru<span class="text-accent">na.</span></div>
-            <p class="text-[9px] text-stone-400 uppercase tracking-widest">&copy; 2025 Aruna Real Estate. All rights
+            <p class="text-[9px] text-stone-400 uppercase tracking-widest">&copy; 2026 Aruna Real Estate. All rights
                 reserved.</p>
             <div class="flex space-x-6 text-[9px] uppercase tracking-widest text-stone-400">
                 <a href="#" class="hover:text-estate transition">Privacy</a>
@@ -844,9 +1080,10 @@
         </div>
     </footer>
 
-    <!--  : INLINE JAVASCRIPT  -->
+
+    <!-- INLINE JAVASCRIPT  -->
     <script>
-        // 1. Reveal on scroll
+        //  Reveal on scroll
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) entry.target.classList.add('active');
@@ -854,7 +1091,7 @@
         }, { threshold: 0.1 });
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        // 2. Navbar transformation on scroll
+        // Navbar transformation on scroll
         window.addEventListener('scroll', () => {
             const nav = document.getElementById('navbar');
             if (window.scrollY > 50) {
@@ -866,16 +1103,108 @@
             }
         });
 
-        // 3.  Buy / Rent / Sell tab logic (now works because tabs exist in HTML)
-        const tabs = document.querySelectorAll('.tab-btn');
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                tabs.forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-            });
-        });
+        //  Buy / Rent / Sell tab 
+       const searchConfig = {
+        buy: {
+            types: ["Penthouse", "Terrace Duplex", "Mansionette", "Residential Land"],
+            prices: ["$300k – $500k", "$500k – $1M", "$1M – $3M", "$3M+"],
+            preview: 'penthouse'
+        },
+        rent: {
+            types: ["Shortlet Suite", "Luxury Apartment", "Office Space"],
+            prices: ["₦5M – ₦15M/yr", "₦15M – ₦30M/yr", "₦30M+"],
+            preview: 'suite'
+        },
+        sell: {
+            types: ["Request Valuation", "List Property", "Market Analysis"],
+            prices: ["Market Value", "Off-Market", "Portfolio Sale"],
+            preview: 'villa'
+        }
+    };
 
-        // 4. Mobile hamburger toggle
+    const tabs = document.querySelectorAll('.tab-btn');
+    const typeSelect = document.getElementById('typeSelect');
+    const priceSelect = document.getElementById('priceSelect');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const mode = tab.getAttribute('data-tab');
+
+            // Toggle Active Tab Style
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            // Update Select Options dynamically
+            const config = searchConfig[mode];
+            typeSelect.innerHTML = config.types.map(t => `<option>${t}</option>`).join('');
+            priceSelect.innerHTML = config.prices.map(p => `<option>${p}</option>`).join('');
+
+            // TRIGGER: Sync with Sanctuary Section
+            if (typeof updatePreview === "function") {
+                updatePreview(config.preview);
+            }
+
+            // AUTO-SCROLL: Move to the visual sanctuary
+            const sanctuarySection = document.getElementById('sanctuary');
+            if(sanctuarySection) {
+                sanctuarySection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+    });
+
+    // Data Object for sanctuary Tiers
+    const sanctuaryData = {
+        penthouse: {
+            title: "The Sky Penthouse",
+            specs: "5 Bedrooms • Private Infinity Pool • 740 sqm",
+            price: "₦850,000,000",
+            img: "https://images.unsplash.com/photo-1600607687940-47a04f625163?q=80&w=1200"
+        },
+        villa: {
+            title: "The Garden Villa",
+            specs: "4 Bedrooms • Botanical Atrium • 520 sqm",
+            price: "₦620,000,000",
+            img: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1200"
+        },
+        suite: {
+            title: "The Executive Suite",
+            specs: "2 Bedrooms • Smart Office Hub • 210 sqm",
+            price: "₦340,000,000",
+            img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200"
+        }
+    };
+
+    function updatePreview(tier) {
+        const display = document.getElementById('previewDisplay');
+        const content = sanctuaryData[tier];
+        
+        // Start Transition
+        display.style.opacity = '0.4';
+        display.style.transform = 'scale(0.98)';
+        
+        setTimeout(() => {
+            // Update Text & Images
+            document.getElementById('previewTitle').innerText = content.title;
+            document.getElementById('previewSpecs').innerText = content.specs;
+            document.getElementById('previewPrice').innerText = content.price;
+            document.getElementById('previewImg').src = content.img;
+            
+            // Update Button Styling
+            document.querySelectorAll('.preview-btn').forEach(btn => {
+                btn.classList.remove('active-btn');
+                btn.style.borderColor = '#f3f4f6'; // Reset borders
+            });
+            
+            const activeBtn = document.getElementById(`btn-${tier}`);
+            if(activeBtn) activeBtn.classList.add('active-btn');
+            
+            // Finish Transition
+            display.style.opacity = '1';
+            display.style.transform = 'scale(1)';
+        }, 300);
+    }
+
+        // Mobile hamburger toggle
         const hamburger = document.getElementById('hamburger');
         const mobileMenu = document.getElementById('mobile-menu');
         const bar1 = document.getElementById('bar1');
@@ -909,7 +1238,53 @@
                 bar3.style.width = '';
             });
         });
+
+        const propInput = document.getElementById('propValue');
+const yearInput = document.getElementById('years');
+
+function calculateROI() {
+    const principal = parseFloat(propInput.value);
+    const time = parseInt(yearInput.value);
+    const rate = 0.10; // 10% annual appreciation
+
+    // Display updates
+    document.getElementById('propValueDisplay').innerText = propInput.value + "M";
+    document.getElementById('yearsDisplay').innerText = yearInput.value;
+
+    // Compound Interest Formula: A = P(1 + r)^t
+    const futureVal = principal * Math.pow((1 + rate), time);
+    const roi = ((futureVal - principal) / principal) * 100;
+
+    // Final Display Formatting
+    document.getElementById('futureValue').innerText = "₦" + futureVal.toFixed(1) + "M";
+    document.getElementById('roiPct').innerText = "+" + Math.round(roi) + "%";
+}
+
+// Event Listeners for smooth real-time calculation
+propInput.addEventListener('input', calculateROI);
+yearInput.addEventListener('input', calculateROI);
     </script>
+    <script>
+function toggleEstateVideo() {
+    const video = document.getElementById('estateVideo');
+    const play = document.getElementById('playIcon');
+    const pause = document.getElementById('pauseIcon');
+
+    if (video.paused) {
+        video.play();
+        play.classList.add('hidden');
+        pause.classList.remove('hidden');
+        pause.classList.add('flex');
+    } else {
+        video.pause();
+        play.classList.remove('hidden');
+        pause.classList.add('hidden');
+        pause.classList.remove('flex');
+    }
+}
+
+
+</script>
 
 </body>
 
